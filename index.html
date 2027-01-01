@@ -4,45 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#142b46">
-  <title>عيادة الأزهر للأسنان | إدارة المواعيد</title>
+  <meta name="description" content="لوحة إدارة مواعيد عيادة الأزهر لطب الأسنان">
+  <title>عيادة الأزهر | لوحة إدارة المواعيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">AZ</div><div><strong>عيادة الأزهر</strong><small>لطب الأسنان</small></div></div>
+    <a class="brand" href="#dashboard" aria-label="الصفحة الرئيسية">
+      <div class="brand-mark"><span>AZ</span><i></i></div>
+      <div><strong>عيادة الأزهر</strong><small>لطب الأسنان</small></div>
+    </a>
+    <div class="nav-caption">القائمة الرئيسية</div>
     <nav>
-      <a class="active" href="#dashboard">▦ <span>الرئيسية</span></a>
-      <a href="#appointments">◷ <span>المواعيد</span></a>
-      <a href="#new-booking">＋ <span>حجز موعد</span></a>
+      <a class="active" href="#dashboard"><span class="nav-icon">⌂</span><span>لوحة التحكم</span></a>
+      <a href="#appointments"><span class="nav-icon">◷</span><span>إدارة المواعيد</span></a>
+      <a href="#new-booking"><span class="nav-icon">＋</span><span>حجز موعد جديد</span></a>
     </nav>
-    <div class="side-note">نظام إدارة العيادة<br><small>الإصدار الأولي</small></div>
+    <div class="sidebar-bottom">
+      <div class="clinic-status"><span class="live-dot"></span><div><b>نظام العيادة</b><small>واجهة تجريبية</small></div></div>
+      <div class="side-note">AL-AZHAR DENTAL CLINIC<br><small>Appointment Management</small></div>
+    </div>
   </aside>
   <main class="main">
-    <header class="topbar"><div><span class="eyebrow">لوحة الإدارة</span><h1>مرحباً بك في عيادة الأزهر</h1><p>إدارة الحجوزات اليومية ومتابعة المواعيد.</p></div><div class="avatar">AZ</div></header>
-    <section class="notice"><b>نسخة تجريبية أولية</b><span>البيانات هنا مؤقتة داخل الصفحة ولا تُحفظ. لا تدخل بيانات مرضى حقيقية قبل ربط قاعدة البيانات الآمنة.</span></section>
+    <header class="topbar">
+      <div><div class="breadcrumb">الرئيسية <span>/</span> لوحة التحكم</div><h1>أهلاً بك في عيادة الأزهر</h1><p>نظّم مواعيدك وتابع حجوزات العيادة من مكان واحد.</p></div>
+      <div class="top-actions"><div class="today-chip"><span class="calendar-icon">▦</span><span id="todayLabel">لوحة المواعيد</span></div><div class="avatar">AZ</div></div>
+    </header>
+    <section class="notice"><span class="notice-icon">!</span><div><b>تنبيه: نسخة تجريبية</b><p>الحجوزات مؤقتة داخل الصفحة وتُحذف عند تحديثها. لا تدخل بيانات مرضى حقيقية قبل تفعيل قاعدة البيانات الآمنة.</p></div></section>
     <section class="stats" id="dashboard">
-      <article class="stat"><span>مواعيد اليوم</span><strong id="todayCount">0</strong><small>حسب تاريخ اليوم</small></article>
-      <article class="stat"><span>إجمالي الحجوزات</span><strong id="totalCount">0</strong><small>في الجلسة الحالية</small></article>
-      <article class="stat"><span>القادمة</span><strong id="upcomingCount">0</strong><small>مواعيد لم يحن وقتها</small></article>
+      <article class="stat stat-primary"><div class="stat-top"><span>مواعيد اليوم</span><span class="stat-icon">▦</span></div><strong id="todayCount">0</strong><small>المواعيد المسجلة لهذا اليوم</small></article>
+      <article class="stat"><div class="stat-top"><span>إجمالي الحجوزات</span><span class="stat-icon">▤</span></div><strong id="totalCount">0</strong><small>كل الحجوزات في الجلسة الحالية</small></article>
+      <article class="stat"><div class="stat-top"><span>المواعيد القادمة</span><span class="stat-icon">◷</span></div><strong id="upcomingCount">0</strong><small>مواعيد بانتظار الحضور</small></article>
     </section>
-    <section class="panel" id="new-booking">
-      <div class="section-head"><div><span class="eyebrow">إضافة حجز</span><h2>تسجيل موعد جديد</h2></div><span class="pill">حجز جديد</span></div>
+    <section class="panel booking-panel" id="new-booking">
+      <div class="section-head"><div class="heading-wrap"><span class="section-kicker">إضافة حجز جديد</span><h2>تسجيل موعد مريض</h2><p>أدخل بيانات الحجز الأساسية لتسجيل الموعد.</p></div><span class="pill"><span class="pill-dot"></span> حجز جديد</span></div>
       <form id="bookingForm">
         <div class="form-grid">
-          <label>اسم المريض<input id="patientName" name="patientName" autocomplete="off" placeholder="الاسم الكامل" required maxlength="90"></label>
-          <label>رقم واتساب<input id="phone" name="phone" inputmode="tel" placeholder="07xxxxxxxxx" required maxlength="20"></label>
-          <label>تاريخ الموعد<input id="date" name="date" type="date" required></label>
-          <label>وقت الموعد<input id="time" name="time" type="time" required></label>
+          <label><span>اسم المريض <em>*</em></span><input id="patientName" name="patientName" autocomplete="off" placeholder="اكتب الاسم الكامل" required maxlength="90"></label>
+          <label><span>رقم واتساب <em>*</em></span><input id="phone" name="phone" inputmode="tel" placeholder="07xxxxxxxxx" required maxlength="20"></label>
+          <label><span>تاريخ الموعد <em>*</em></span><input id="date" name="date" type="date" required></label>
+          <label><span>وقت الموعد <em>*</em></span><input id="time" name="time" type="time" required></label>
         </div>
-        <label class="wide">ملاحظة (اختياري)<textarea id="notes" rows="2" maxlength="300" placeholder="ملاحظة داخلية مختصرة"></textarea></label>
-        <div class="form-actions"><button class="primary" type="submit">＋ إضافة الموعد</button><button class="secondary" type="reset">مسح الحقول</button></div>
+        <label class="wide"><span>ملاحظة داخلية <small>(اختياري)</small></span><textarea id="notes" rows="2" maxlength="300" placeholder="أضف ملاحظة مختصرة حول الموعد..."></textarea></label>
+        <div class="form-actions"><button class="primary" type="submit"><span>＋</span> تسجيل الموعد</button><button class="secondary" type="reset">إفراغ الحقول</button></div>
       </form>
     </section>
-    <section class="panel" id="appointments">
-      <div class="section-head"><div><span class="eyebrow">جدول العيادة</span><h2>المواعيد المسجلة</h2></div><div class="filters"><input id="search" placeholder="ابحث باسم المريض أو الرقم"><select id="filter"><option value="all">كل المواعيد</option><option value="today">مواعيد اليوم</option><option value="upcoming">القادمة</option></select></div></div>
-      <div class="table-wrap"><table><thead><tr><th>المريض</th><th>رقم واتساب</th><th>التاريخ</th><th>الوقت</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="appointmentsBody"><tr class="empty"><td colspan="6">لا توجد مواعيد في الجلسة الحالية.</td></tr></tbody></table></div>
+    <section class="panel appointments-panel" id="appointments">
+      <div class="section-head appointments-head"><div class="heading-wrap"><span class="section-kicker">متابعة الحجوزات</span><h2>جدول المواعيد</h2><p>استعرض وابحث عن مواعيد المرضى المسجلة.</p></div><span class="table-count">قائمة المواعيد</span></div>
+      <div class="filters"><div class="search-wrap"><span>⌕</span><input id="search" placeholder="ابحث بالاسم أو رقم الهاتف"></div><select id="filter" aria-label="تصفية المواعيد"><option value="all">كل المواعيد</option><option value="today">مواعيد اليوم</option><option value="upcoming">المواعيد القادمة</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>اسم المريض</th><th>رقم واتساب</th><th>التاريخ</th><th>الوقت</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="appointmentsBody"><tr class="empty"><td colspan="6"><span class="empty-icon">▤</span><b>لا توجد مواعيد حالياً</b><small>ستظهر الحجوزات هنا بعد تسجيلها.</small></td></tr></tbody></table></div>
     </section>
-    <footer>عيادة الأزهر لطب الأسنان <span>•</span> نظام إدارة المواعيد</footer>
+    <footer><span class="footer-brand">AZ</span><span>عيادة الأزهر لطب الأسنان</span><i>•</i><span>نظام إدارة المواعيد</span><small>© 2027</small></footer>
   </main>
   <script src="app.js"></script>
 </body>
